@@ -18,6 +18,8 @@ inputs = {
   resource_group_name = "rg-ilicic-devops-shared"
   location            = local.env.locals.location
 
+  key_vault_id = "/subscriptions/d960facb-8e1a-44d3-be23-1c460b7077ee/resourceGroups/rg-ilicic-devops-shared/providers/Microsoft.KeyVault/vaults/kv-ilicic-devops-shared"
+
   subnet_id = dependency.network.outputs.subnet_ids["ephemeral_runner"]
 
   environment_name             = "cae-ilicic-runners-shared"

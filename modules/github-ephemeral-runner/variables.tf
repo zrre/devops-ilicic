@@ -25,3 +25,12 @@ variable "identity_name" {
 variable "tags" {
   type = map(string)
 }
+
+variable "key_vault_id" {
+  type = string
+}
+
+variable "github_app_secret_name" {
+  type    = string
+  default = "github-app-private-key"
+}

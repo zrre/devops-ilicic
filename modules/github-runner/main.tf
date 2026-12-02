@@ -72,7 +72,6 @@ resource "azurerm_linux_virtual_machine" "this" {
   disable_password_authentication = true
 
   lifecycle {
-    prevent_destroy = true
 
     ignore_changes = [
       custom_data,

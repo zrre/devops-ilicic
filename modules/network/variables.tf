@@ -21,6 +21,12 @@ variable "subnets" {
     service_endpoints                 = list(string)
     private_endpoint_network_policies = optional(string, "Enabled")
     create_nsg                        = optional(bool, true)
+
+    delegation = optional(object({
+      name         = string
+      service_name = string
+      actions      = list(string)
+    }))
   }))
 }
 

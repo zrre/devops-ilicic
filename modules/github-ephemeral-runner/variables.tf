@@ -34,3 +34,40 @@ variable "github_app_secret_name" {
   type    = string
   default = "github-app-private-key"
 }
+
+variable "acr_id" {
+  type = string
+}
+
+variable "acr_login_server" {
+  type = string
+}
+
+variable "runner_image" {
+  type = string
+}
+
+variable "github_app_id" {
+  type = string
+}
+
+variable "github_installation_id" {
+  type = string
+}
+
+variable "github_owner" {
+  type = string
+}
+
+variable "github_repository" {
+  type = string
+}
+
+variable "runner_label" {
+  type    = string
+  default = "ilicic-ephemeral"
+}
+
+variable "github_app_secret_uri" {
+  type = string
+}

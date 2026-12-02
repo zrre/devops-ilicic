@@ -21,3 +21,11 @@ output "identity_principal_id" {
 output "log_analytics_workspace_id" {
   value = azurerm_log_analytics_workspace.runner.id
 }
+
+output "job_id" {
+  value = azurerm_container_app_job.runner.id
+}
+
+output "job_name" {
+  value = azurerm_container_app_job.runner.name
+}

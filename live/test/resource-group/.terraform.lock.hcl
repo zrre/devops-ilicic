@@ -5,7 +5,21 @@ provider "registry.opentofu.org/hashicorp/azurerm" {
   version     = "4.72.0"
   constraints = "~> 4.0"
   hashes = [
+    "h1:71ngfciduzceLw/CaDRQF2SBkk7u4yiEbeTyevYW2kU=",
+    "h1:FQgdXeYStAy9Txr+X4Rrn7svTgI+OIOb9IXMsVS3YRQ=",
+    "h1:H916AdECxOwDa8dJbIUqRTjH4bbKjJ252VG8WHOzU5Y=",
+    "h1:JcG8AhDarfTiOL8aCcG1VdHjVy2MUqZ6N0Hq4VggGqs=",
     "h1:LPMGSt1+qJj44os2MAtNylzy2xHAzRHuRd8aD+f0SgY=",
+    "h1:X9IUlosxLFF3kPd0D6RKqBILBJlsHUKzT0Ek9F9OMV0=",
+    "h1:dojvZ7S7Zv+kvRlO9SLvoTjop68vuuAs6R71qskPwIw=",
+    "h1:ijnKrHx1CYU6ymk5P0YRebxfQ16KBE5OpfpBkNRzW4w=",
+    "h1:jtvIjc3Otr/Mahvz9D3n2UvwEBYVpuGh88xj6+VWoiE=",
+    "h1:k5aaiMHyuDc8FOkF2oBrGXaV9et3JPd99XZ1ia2GmwU=",
+    "h1:lwt0/9UewOZA+cZZt50JuxEUF36Wt317yjL0HZIMUPo=",
+    "h1:n7ukujyzYKJmN8VD/kEfu7YHUdQCo8jv0jE6V6sNZ8I=",
+    "h1:u0hY5ns32k/nzJs20g1IOZQ5ZVbpEuQWh77hqNia7EA=",
+    "h1:wIUOigtFTx3J5V0RS52+L1EU/hj9O04kSMykvSBPjgM=",
+    "h1:y1ZjB/bjcZCoY7sKfxXuiDji27gDuh8tLjORkcXhEz0=",
     "zh:060f77efd4a9da68f57177df289c9797438e0505814973b22bd1b3bbe29f3893",
     "zh:0684b93934c8a8eb991ef3455d320c0456870a60c07d640cfc8333b82359148a",
     "zh:0fcf5c8493db4f0f2aaa70097e220e561266f392200d4895949d7c55119516bb",

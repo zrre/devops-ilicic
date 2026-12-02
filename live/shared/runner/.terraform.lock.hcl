@@ -2,7 +2,8 @@
 # Manual edits may be lost in future updates.
 
 provider "registry.opentofu.org/hashicorp/azurerm" {
-  version = "4.79.0"
+  version     = "4.79.0"
+  constraints = "~> 4.0"
   hashes = [
     "h1:/DueO7FqAfyWS5eOuCZPNTecAXcOgcZGh8SiaG7Y9IY=",
     "h1:1nPFrpB3BBaoRDWPuweC8TkXFb6yGPVsAsLQd4BCSSU=",

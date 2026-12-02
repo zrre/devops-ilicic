@@ -24,8 +24,7 @@ output "service_principal_object_id" {
 }
 
 output "federated_subject" {
-  description = "Trusted GitHub OIDC subject."
-  value       = azuread_application_federated_identity_credential.github.subject
+  value = azuread_application_federated_identity_credential.github.subject
 }
 
 output "github_environment" {

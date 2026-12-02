@@ -44,3 +44,9 @@ variable "state_read_access" {
 
   default = null
 }
+
+variable "github_subject" {
+  description = "Optional explicit GitHub OIDC subject."
+  type        = string
+  default     = null
+}

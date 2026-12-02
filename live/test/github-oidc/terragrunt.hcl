@@ -23,8 +23,9 @@ inputs = {
 
   application_name = "sp-ilicic-github-test-plan"
 
-  github_repository  = "zrre/devops-ilicic"
-  github_environment = "test-plan"
+  github_repository = "zrre/devops-ilicic-ci"
+
+  github_subject = "repo:zrre@108275699/devops-ilicic-ci@1481060593:ref:refs/heads/main"
 
   owner_object_ids = [
     "5c27445f-9051-4cbb-864e-b8024dfd232c"

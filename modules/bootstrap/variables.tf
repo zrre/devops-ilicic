@@ -14,6 +14,10 @@ variable "allowed_virtual_network_subnet_ids" {
   default     = []
 }
 
+variable "storage_account_name" {
+  type = string
+}
+
 variable "location" {
   type = string
 }

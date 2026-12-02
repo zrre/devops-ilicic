@@ -25,6 +25,8 @@ inputs = {
 
   github_repository = "zrre/devops-ilicic-ci"
 
+  github_environment = "test-plan"
+
   github_subject = "repo:zrre@108275699/devops-ilicic-ci@1481060593:ref:refs/heads/main"
 
   owner_object_ids = [

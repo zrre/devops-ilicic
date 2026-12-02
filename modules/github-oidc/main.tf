@@ -32,7 +32,10 @@ resource "azuread_application_federated_identity_credential" "github" {
 
   issuer = "https://token.actions.githubusercontent.com"
 
-  subject = "repo:${var.github_repository}:environment:${var.github_environment}"
+  subject = coalesce(
+    var.github_subject,
+    "repo:${var.github_repository}:environment:${var.github_environment}"
+  )
 }
 
 resource "azurerm_role_assignment" "reader" {

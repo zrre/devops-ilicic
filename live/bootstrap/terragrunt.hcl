@@ -45,6 +45,7 @@ inputs = {
   allowed_virtual_network_subnet_ids = [
     "/subscriptions/d960facb-8e1a-44d3-be23-1c460b7077ee/resourceGroups/rg-ilicic-devops-shared/providers/Microsoft.Network/virtualNetworks/vnet-ilicic-devops-shared/subnets/snet-runner-shared",
     "/subscriptions/d960facb-8e1a-44d3-be23-1c460b7077ee/resourceGroups/rg-ilicic-devops-test/providers/Microsoft.Network/virtualNetworks/vnet-ilicic-devops-test/subnets/snet-mgmt-test",
+    "/subscriptions/d960facb-8e1a-44d3-be23-1c460b7077ee/resourceGroups/rg-ilicic-devops-shared/providers/Microsoft.Network/virtualNetworks/vnet-ilicic-devops-shared/subnets/snet-ephemeral-runner-shared",
   ]
 
   blob_data_contributor_principal_ids = [

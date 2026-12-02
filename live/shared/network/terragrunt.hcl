@@ -29,6 +29,23 @@ inputs = {
       private_endpoint_network_policies = "Enabled"
     }
 
+    ephemeral_runner = {
+      name                              = "snet-ephemeral-runner-shared"
+      address_prefixes                  = ["10.20.3.0/24"]
+      service_endpoints                 = ["Microsoft.Storage"]
+      private_endpoint_network_policies = "Enabled"
+      create_nsg                        = true
+
+      delegation = {
+        name         = "container-apps"
+        service_name = "Microsoft.App/environments"
+
+        actions = [
+          "Microsoft.Network/virtualNetworks/subnets/join/action"
+        ]
+      }
+    }
+
     private_endpoints = {
       name                              = "snet-private-endpoints-shared"
       address_prefixes                  = ["10.20.2.0/24"]
@@ -53,6 +70,7 @@ inputs = {
     ]
 
     private_endpoints = []
+    ephemeral_runner  = []
   }
 
   tags = local.env.locals.tags

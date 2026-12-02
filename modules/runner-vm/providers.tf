@@ -1,16 +1,15 @@
 terraform {
   required_version = ">= 1.6.0"
 
+
   required_providers {
     azurerm = {
-      source  = "hashicorp/azurerm"
-      version = "~> 4.0"
+      source  = "registry.opentofu.org/hashicorp/azurerm"
+      version = "~> 4.72"
     }
   }
 }
 
 provider "azurerm" {
   features {}
-
-  use_oidc = false
 }

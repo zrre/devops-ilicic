@@ -32,6 +32,19 @@ resource "azurerm_subnet" "this" {
   address_prefixes                  = each.value.address_prefixes
   service_endpoints                 = each.value.service_endpoints
   private_endpoint_network_policies = each.value.private_endpoint_network_policies
+
+  dynamic "delegation" {
+    for_each = each.value.delegation != null ? [each.value.delegation] : []
+
+    content {
+      name = delegation.value.name
+
+      service_delegation {
+        name    = delegation.value.service_name
+        actions = delegation.value.actions
+      }
+    }
+  }
 }
 
 resource "azurerm_subnet_network_security_group_association" "this" {

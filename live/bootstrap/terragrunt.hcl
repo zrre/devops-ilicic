@@ -21,10 +21,9 @@ EOF
 }
 
 inputs = {
-  resource_group_name    = "rg-ilicic-devops-tfstate"
-  location               = "westeurope"
-  storage_account_name   = "stilicicdevopstf"
-  storage_container_name = "tfstate"
+  resource_group_name  = "rg-ilicic-devops-tfstate"
+  location             = "westeurope"
+  storage_account_name = "stilicicdevopstf"
 
   additional_state_containers = [
     "tfstate-test",

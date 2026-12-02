@@ -33,3 +33,14 @@ variable "reader_scopes" {
   type        = set(string)
   default     = []
 }
+
+variable "state_read_access" {
+  description = "Optional restricted read access to a Terraform state blob."
+
+  type = object({
+    container_scope = string
+    blob_path       = string
+  })
+
+  default = null
+}

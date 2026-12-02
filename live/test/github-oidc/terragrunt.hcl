@@ -18,7 +18,11 @@ inputs = {
   state_read_access = {
     container_scope = "/subscriptions/${local.subscription_id}/resourceGroups/rg-ilicic-devops-tfstate/providers/Microsoft.Storage/storageAccounts/stilicicdevopstf/blobServices/default/containers/tfstate-test"
 
-    blob_path = "test/resource-group.tfstate"
+    blob_paths = [
+      "test/resource-group.tfstate",
+      "test/network.tfstate",
+      "test/bastion.tfstate",
+    ]
   }
 
   application_name = "sp-ilicic-github-test-plan"

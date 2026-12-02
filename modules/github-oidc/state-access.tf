@@ -19,8 +19,10 @@ resource "azurerm_role_assignment" "state_reader" {
       )
       OR
       (
-        @Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:path]
-        StringEquals '${var.state_read_access.blob_path}'
+        ${join(" OR\n        ", [
+  for path in sort(tolist(var.state_read_access.blob_paths)) :
+  "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:path] StringEquals '${path}'"
+])}
       )
     )
   EOT

@@ -1,0 +1,37 @@
+{{- if .Values.miniWeb.enabled }}
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mini-web-{{ .Values.environment }}
+  namespace: argocd
+  labels:
+    environment: {{ .Values.environment | quote }}
+    managed-by: app-of-apps
+spec:
+  project: training
+
+  source:
+    repoURL: {{ .Values.miniWeb.repository | quote }}
+    chart: mini-web
+    targetRevision: {{ .Values.miniWeb.chartVersion | quote }}
+
+    helm:
+      valuesObject:
+        replicaCount: {{ .Values.miniWeb.replicaCount | int }}
+        image:
+          repository: {{ .Values.miniWeb.image.repository | quote }}
+          tag: {{ .Values.miniWeb.image.tag | quote }}
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: {{ .Values.namespace | quote }}
+
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+
+    syncOptions:
+      - CreateNamespace=true
+{{- end }}

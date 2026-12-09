@@ -21,14 +21,21 @@ resource "helm_release" "bootstrap" {
         {
           template = "{{ .manifest }}"
 
-          items = [
-            {
-              manifest = var.appproject_manifest
-            },
-            {
-              manifest = var.applicationset_manifest
-            }
-          ]
+          items = concat(
+            [
+              {
+                manifest = var.appproject_manifest
+              },
+              {
+                manifest = var.applicationset_manifest
+              }
+            ],
+            [
+              for manifest in var.additional_manifests : {
+                manifest = manifest
+              }
+            ]
+          )
         }
       ]
     })

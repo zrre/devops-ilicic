@@ -41,6 +41,15 @@ inputs = {
     "${get_repo_root()}/kubernetes/argocd/appproject.yaml"
   )
 
+  additional_manifests = [
+    file(
+      "${get_repo_root()}/kubernetes/argocd/bootstrap-project.yaml"
+    ),
+    file(
+      "${get_repo_root()}/kubernetes/argocd/environments-applicationset.yaml"
+    )
+  ]
+
   applicationset_manifest = file(
     "${get_repo_root()}/kubernetes/argocd/applicationset.yaml"
   )

@@ -10,12 +10,22 @@ spec:
   sourceRepos:
     - https://github.com/zrre/devops-ilicic.git
     - https://github.com/zrre/argo-demo.git
+    - https://zrre.github.io/devops-ilicic/helm
 
   destinations:
     - namespace: argo-demo
       server: https://kubernetes.default.svc
 
     - namespace: nginx-dev
+      server: https://kubernetes.default.svc
+
+    - namespace: nginx-appset-demo
+      server: https://kubernetes.default.svc
+
+    - namespace: training-test
+      server: https://kubernetes.default.svc
+
+    - namespace: training-demo
       server: https://kubernetes.default.svc
 
   clusterResourceWhitelist:

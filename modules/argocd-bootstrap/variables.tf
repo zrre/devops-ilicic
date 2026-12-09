@@ -18,3 +18,9 @@ variable "applicationset_manifest" {
   description = "Argo CD ApplicationSet YAML manifest."
   type        = string
 }
+
+variable "additional_manifests" {
+  description = "Additional Argo CD bootstrap manifests."
+  type        = list(string)
+  default     = []
+}

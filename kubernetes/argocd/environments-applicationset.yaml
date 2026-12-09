@@ -19,6 +19,9 @@ spec:
             replicaCount: "1"
             chartVersion: "0.1.0"
             imageTag: "1.0.1"
+            skolicaEnabled: "true"
+            skolicaChartVersion: "0.2.0"
+            skolicaImageTag: "0.1.0"
 
           - environment: demo
             namespace: training-demo
@@ -26,6 +29,9 @@ spec:
             replicaCount: "2"
             chartVersion: "0.1.0"
             imageTag: "1.0.1"
+            skolicaEnabled: "false"
+            skolicaChartVersion: "0.2.0"
+            skolicaImageTag: "0.1.0"
 
   syncPolicy:
     applicationsSync: create-update
@@ -64,6 +70,17 @@ spec:
 
             - name: miniWeb.image.tag
               value: '{{.imageTag}}'
+              forceString: true
+
+            - name: skolica.enabled
+              value: '{{.skolicaEnabled}}'
+
+            - name: skolica.chartVersion
+              value: '{{.skolicaChartVersion}}'
+              forceString: true
+
+            - name: skolica.imageTag
+              value: '{{.skolicaImageTag}}'
               forceString: true
 
       destination:

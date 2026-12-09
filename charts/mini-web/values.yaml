@@ -18,3 +18,28 @@ resources:
   limits:
     cpu: 200m
     memory: 128Mi
+
+strategy:
+  type: RollingUpdate
+
+env: {}
+
+podSecurityContext: {}
+
+securityContext:
+  runAsNonRoot: true
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+
+persistence:
+  enabled: false
+  storageClass: managed-csi
+  accessMode: ReadWriteOnce
+  size: 1Gi
+  mountPath: /data
+
+probes:
+  enabled: false
+  path: /api/health

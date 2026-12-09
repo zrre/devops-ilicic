@@ -1,0 +1,77 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: training-environments
+  namespace: argocd
+
+spec:
+  goTemplate: true
+
+  goTemplateOptions:
+    - missingkey=error
+
+  generators:
+    - list:
+        elements:
+          - environment: test
+            namespace: training-test
+            revision: main
+            replicaCount: "1"
+            chartVersion: "0.1.0"
+            imageTag: "1.0.1"
+
+          - environment: demo
+            namespace: training-demo
+            revision: main
+            replicaCount: "2"
+            chartVersion: "0.1.0"
+            imageTag: "1.0.1"
+
+  syncPolicy:
+    applicationsSync: create-update
+    preserveResourcesOnDeletion: true
+
+  template:
+    metadata:
+      name: 'training-apps-{{.environment}}'
+
+      labels:
+        environment: '{{.environment}}'
+        managed-by: applicationset
+
+    spec:
+      project: training-bootstrap
+
+      source:
+        repoURL: https://github.com/zrre/devops-ilicic.git
+        targetRevision: '{{.revision}}'
+        path: kubernetes/argocd/app-of-apps
+
+        helm:
+          parameters:
+            - name: environment
+              value: '{{.environment}}'
+
+            - name: namespace
+              value: '{{.namespace}}'
+
+            - name: miniWeb.replicaCount
+              value: '{{.replicaCount}}'
+
+            - name: miniWeb.chartVersion
+              value: '{{.chartVersion}}'
+              forceString: true
+
+            - name: miniWeb.image.tag
+              value: '{{.imageTag}}'
+              forceString: true
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: argocd
+
+      syncPolicy:
+        automated:
+          enabled: true
+          prune: false
+          selfHeal: true

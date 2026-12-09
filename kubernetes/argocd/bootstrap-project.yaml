@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: training-bootstrap
+  namespace: argocd
+
+spec:
+  description: GitOps parent applications
+
+  sourceRepos:
+    - https://github.com/zrre/devops-ilicic.git
+
+  destinations:
+    - namespace: argocd
+      server: https://kubernetes.default.svc
+
+  namespaceResourceWhitelist:
+    - group: argoproj.io
+      kind: Application

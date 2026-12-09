@@ -1,0 +1,13 @@
+environment: test
+namespace: training-test
+
+miniWeb:
+  enabled: true
+  chartVersion: "0.1.0"
+  replicaCount: 1
+
+  repository: https://zrre.github.io/devops-ilicic/helm
+
+  image:
+    repository: acrilicicdevops.azurecr.io/simple-web
+    tag: "1.0.1"

@@ -1,0 +1,40 @@
+{{- if .Values.skolica.enabled }}
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: skolica-{{ .Values.environment }}
+  namespace: argocd
+  labels:
+    environment: {{ .Values.environment | quote }}
+    managed-by: app-of-apps
+
+spec:
+  project: training
+
+  source:
+    repoURL: {{ .Values.miniWeb.repository | quote }}
+    chart: mini-web
+    targetRevision: {{ .Values.skolica.chartVersion | quote }}
+
+    helm:
+      values: |
+        {{- .Files.Get "files/skolica-test.yaml" | required "Missing Skolica values file" | nindent 8 }}
+
+      parameters:
+        - name: image.tag
+          value: {{ .Values.skolica.imageTag | quote }}
+          forceString: true
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: {{ .Values.namespace | quote }}
+
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+
+    syncOptions:
+      - CreateNamespace=true
+{{- end }}

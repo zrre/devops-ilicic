@@ -3,7 +3,17 @@ entries:
   mini-web:
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-09T19:57:31.898026+01:00"
+    created: "2026-12-09T21:15:15.119108+01:00"
+    description: Reusable Helm chart for lightweight web applications
+    digest: 6d2cf51a4c3a13458262f100bd7d1e3568db9004831a6e47b068df88a59d90c1
+    name: mini-web
+    type: application
+    urls:
+    - https://zrre.github.io/devops-ilicic/helm/mini-web-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-09T21:15:15.118414+01:00"
     description: Reusable Helm chart for lightweight web applications
     digest: 43935a47a492eecaf2ecc602a923dd5c12ec555ad93c67a6de0f0f493b9403e5
     name: mini-web
@@ -11,4 +21,4 @@ entries:
     urls:
     - https://zrre.github.io/devops-ilicic/helm/mini-web-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-09T19:57:31.89708+01:00"
+generated: "2026-12-09T21:15:15.111312+01:00"

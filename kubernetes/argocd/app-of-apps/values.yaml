@@ -11,3 +11,8 @@ miniWeb:
   image:
     repository: acrilicicdevops.azurecr.io/simple-web
     tag: "1.0.1"
+
+skolica:
+  enabled: false
+  chartVersion: "0.2.0"
+  imageTag: "0.1.0"

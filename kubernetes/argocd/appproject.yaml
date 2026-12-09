@@ -19,9 +19,6 @@ spec:
     - namespace: nginx-dev
       server: https://kubernetes.default.svc
 
-    - namespace: nginx-appset-demo
-      server: https://kubernetes.default.svc
-
     - namespace: training-test
       server: https://kubernetes.default.svc
 
@@ -38,3 +35,5 @@ spec:
 
     - group: ""
       kind: Service
+    - group: ""
+      kind: PersistentVolumeClaim

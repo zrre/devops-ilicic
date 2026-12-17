@@ -26,7 +26,7 @@ spec:
           - environment: demo
             namespace: training-demo
             revision: main
-            replicaCount: "2"
+            replicaCount: "3"
             chartVersion: "0.1.0"
             imageTag: "1.0.1"
             skolicaEnabled: "false"

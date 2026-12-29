@@ -1,0 +1,10 @@
+applications:
+  mini-web:
+    enabled: true
+    chart: mini-web
+    chartVersion: 0.1.0
+    values:
+      replicaCount: 3
+      image:
+        repository: acrilicicdevops.azurecr.io/simple-web
+        tag: 1.0.1

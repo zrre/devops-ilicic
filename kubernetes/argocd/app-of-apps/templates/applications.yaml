@@ -1,11 +1,4 @@
-{{- $apps := .Values.applications -}}
-{{- /* During migration, existing parents still pass parameters without valueFiles. */ -}}
-{{- if and .Values.environment (not (hasKey .Values "applications")) -}}
-  {{- $path := printf "environments/%s.yaml" .Values.environment -}}
-  {{- $legacy := .Files.Get $path | required (printf "Missing %s" $path) | fromYaml -}}
-  {{- $apps = required "Missing applications in environment file" $legacy.applications -}}
-{{- end -}}
-{{- range $name, $app := $apps }}
+{{- range $name, $app := .Values.applications }}
 {{- if $app.enabled }}
 ---
 apiVersion: argoproj.io/v1alpha1

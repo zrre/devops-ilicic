@@ -4,8 +4,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: {{ .Release.Name }}-data
   labels:
-    app.kubernetes.io/name: {{ .Chart.Name }}
-    app.kubernetes.io/instance: {{ .Release.Name }}
+    {{- include "mini-web.labels" . | nindent 4 }}
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false
 spec:

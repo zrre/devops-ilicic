@@ -16,22 +16,9 @@ spec:
           - environment: test
             namespace: training-test
             revision: main
-            replicaCount: "1"
-            chartVersion: "0.1.0"
-            imageTag: "1.0.1"
-            skolicaEnabled: "true"
-            skolicaChartVersion: "0.2.0"
-            skolicaImageTag: "0.1.0"
-
           - environment: demo
             namespace: training-demo
             revision: main
-            replicaCount: "3"
-            chartVersion: "0.1.0"
-            imageTag: "1.0.1"
-            skolicaEnabled: "false"
-            skolicaChartVersion: "0.2.0"
-            skolicaImageTag: "0.1.0"
 
   syncPolicy:
     applicationsSync: create-update
@@ -54,33 +41,14 @@ spec:
         path: kubernetes/argocd/app-of-apps
 
         helm:
+          valueFiles:
+            - environments/{{.environment}}.yaml
           parameters:
             - name: environment
               value: '{{.environment}}'
-
+              forceString: true
             - name: namespace
               value: '{{.namespace}}'
-
-            - name: miniWeb.replicaCount
-              value: '{{.replicaCount}}'
-
-            - name: miniWeb.chartVersion
-              value: '{{.chartVersion}}'
-              forceString: true
-
-            - name: miniWeb.image.tag
-              value: '{{.imageTag}}'
-              forceString: true
-
-            - name: skolica.enabled
-              value: '{{.skolicaEnabled}}'
-
-            - name: skolica.chartVersion
-              value: '{{.skolicaChartVersion}}'
-              forceString: true
-
-            - name: skolica.imageTag
-              value: '{{.skolicaImageTag}}'
               forceString: true
 
       destination:

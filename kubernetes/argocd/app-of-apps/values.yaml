@@ -1,18 +1,13 @@
-environment: test
-namespace: training-test
-
-miniWeb:
-  enabled: true
-  chartVersion: "0.1.0"
-  replicaCount: 1
-
-  repository: https://zrre.github.io/devops-ilicic/helm
-
-  image:
-    repository: acrilicicdevops.azurecr.io/simple-web
-    tag: "1.0.1"
-
-skolica:
-  enabled: false
-  chartVersion: "0.2.0"
-  imageTag: "0.1.0"
+environment: ''
+namespace: ''
+argocdNamespace: argocd
+project: training
+repositoryURL: https://zrre.github.io/devops-ilicic/helm
+destinationServer: https://kubernetes.default.svc
+syncPolicy:
+  automated:
+    enabled: true
+    prune: true
+    selfHeal: true
+  syncOptions:
+    - CreateNamespace=true

@@ -3,27 +3,50 @@ kind: Deployment
 metadata:
   name: {{ .Release.Name }}
   labels:
-    app.kubernetes.io/name: {{ .Chart.Name }}
-    app.kubernetes.io/instance: {{ .Release.Name }}
+    {{- include "mini-web.labels" . | nindent 4 }}
 spec:
   replicas: {{ .Values.replicaCount }}
+  {{- if ne .Values.revisionHistoryLimit nil }}
+  revisionHistoryLimit: {{ .Values.revisionHistoryLimit }}
+  {{- end }}
   strategy:
     {{- toYaml .Values.strategy | nindent 4 }}
   selector:
     matchLabels:
-      app.kubernetes.io/instance: {{ .Release.Name }}
+      {{- include "mini-web.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: {{ .Chart.Name }}
-        app.kubernetes.io/instance: {{ .Release.Name }}
+        {{- include "mini-web.labels" . | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- if or (hasKey . "app.kubernetes.io/name") (hasKey . "app.kubernetes.io/instance") }}
+        {{- fail "podLabels cannot override the name or instance labels" }}
+        {{- end }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
     spec:
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       {{- with .Values.podSecurityContext }}
       securityContext:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       containers:
-        - name: web
+        - name: {{ required "containerName is required" .Values.containerName | quote }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
@@ -40,21 +63,15 @@ spec:
             {{- toYaml .Values.resources | nindent 12 }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
-          {{- if .Values.probes.enabled }}
+          {{- with .Values.probes }}
+          {{- if and .enabled .readiness.enabled }}
           readinessProbe:
-            httpGet:
-              path: {{ .Values.probes.path | quote }}
-              port: http
-            initialDelaySeconds: 3
-            periodSeconds: 10
-            timeoutSeconds: 3
+            {{- include "mini-web.probe" (dict "probe" .readiness "path" .path) | nindent 12 }}
+          {{- end }}
+          {{- if and .enabled .liveness.enabled }}
           livenessProbe:
-            httpGet:
-              path: {{ .Values.probes.path | quote }}
-              port: http
-            initialDelaySeconds: 10
-            periodSeconds: 30
-            timeoutSeconds: 3
+            {{- include "mini-web.probe" (dict "probe" .liveness "path" .path) | nindent 12 }}
+          {{- end }}
           {{- end }}
           {{- if .Values.persistence.enabled }}
           volumeMounts:

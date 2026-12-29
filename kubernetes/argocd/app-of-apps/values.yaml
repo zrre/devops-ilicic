@@ -11,3 +11,5 @@ syncPolicy:
     selfHeal: true
   syncOptions:
     - CreateNamespace=true
+applications: {}
+

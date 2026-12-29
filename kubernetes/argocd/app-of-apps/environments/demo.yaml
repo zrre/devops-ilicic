@@ -2,9 +2,44 @@ applications:
   mini-web:
     enabled: true
     chart: mini-web
-    chartVersion: 0.1.0
+    chartVersion: "0.3.0"
+
     values:
-      replicaCount: 3
+      replicaCount: 4
+
+      containerName: simple-web
+
+      revisionHistoryLimit: 5
+
       image:
         repository: acrilicicdevops.azurecr.io/simple-web
-        tag: 1.0.1
+        tag: "1.0.1"
+
+      podLabels:
+        team: devops
+        environment: demo
+
+      podAnnotations:
+        description: "Helm templating demonstration"
+
+      probes:
+        enabled: true
+        path: /
+
+        readiness:
+          initialDelaySeconds: 3
+          periodSeconds: 10
+          timeoutSeconds: 3
+
+        liveness:
+          initialDelaySeconds: 10
+          periodSeconds: 30
+          timeoutSeconds: 3
+
+      resources:
+        requests:
+          cpu: 50m
+          memory: 64Mi
+        limits:
+          cpu: 300m
+          memory: 128Mi
